@@ -15,6 +15,10 @@ pushes the finished files here. Do not copy game source into this repository.
   `paperCorp`, `solarTie`, `ponzi`) with `source: 'site'` and coarse context to the Alpha Worker's `/api/notify`; a
   page view pings `/api/visit`.
 - `opener/` is the old opener film, kept in the tree but no longer linked from any page.
+- `shooter/index.html`: `rps.plus/shooter` forwards at once (no-index) to the password-gated robot shooter
+  prototype beside the Beta playtest, `yotamdror.github.io/rps-plus-playtest/shooter/`, which the saved playtest
+  password unlocks. The shooter itself is built and published from `rps-plus` (its `Shooter` workflow); nothing of it
+  lives here. Linked from no page.
 
 ## Trailer A/B (`film/`)
 
