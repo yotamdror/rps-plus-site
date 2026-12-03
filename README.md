@@ -60,6 +60,10 @@ each post has its own anchor (`#alpha-week-1`).
   `docs/work/mocks/alpha-week-post/scripts/notes.cjs` (that folder's README has the rebuild).
 - **Fonts.** The feed's body text is Geist Pixel (`fonts/GeistPixel-400.woff2`, copied from `rps-plus`
   `assets/fonts/`); headings are Jersey 25, labels Silkscreen.
-- **Adding a post:** copy an `<article>` to the top of `#feed` in `news/index.html`, give it a new `id`, a tag and a
-  date, and move the `<span id="this-week" class="anchor"></span>` into it. Then add its id to the forwarding list in
-  `index.html`. A text post needs nothing else.
+- **Pinned post.** "A note to Cohort Zero" (`#cohort-zero`) is pinned (owner, 2026-12-03): it sits first in `#feed`,
+  above the newest post, as `<article class="post pinned" ...>` with an outlined PINNED label (`.pin`) between its tag
+  and date. `#this-week` stays on the newest release note. To unpin: drop the `pinned` class and the `.pin` span and
+  move the article back to its date.
+- **Adding a post:** copy an `<article>` to the top of `#feed` in `news/index.html`, right under the pinned post, give
+  it a new `id`, a tag and a date, and move the `<span id="this-week" class="anchor"></span>` into it. Then add its id
+  to the forwarding list in `index.html`. A text post needs nothing else.

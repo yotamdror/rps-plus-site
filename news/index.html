@@ -55,6 +55,8 @@
   .post .anchor { position: absolute; top: -10px; }
   .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .tag { color: var(--ink); background: var(--brass-light); padding: 4px 8px 3px; font-size: 12px; }
+  /* a pinned post (README "News"): an outlined label, not a button, so it never reads as the filled tag */
+  .pin { font: 12px "Silkscreen", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-light); border: 1px solid var(--brass-light); padding: 3px 7px 2px; }
   .meta .kicker { color: var(--cream); font-size: 13px; letter-spacing: .08em; }
   .post h1 { font: 44px/1 "Jersey 25", ui-monospace, monospace; letter-spacing: .02em; margin: 10px 0 4px; font-weight: 400; text-wrap: balance; }
   .post h2 { font: 30px/1.05 "Jersey 25", ui-monospace, monospace; letter-spacing: .02em; font-weight: 400; margin: 6px 0 6px; }
@@ -139,14 +141,24 @@
 <body>
   <header class="top"><a href="/">RPS plus</a></header>
 
-  <!-- the feed: newest post first. A post is <article class="post" id="..." data-tag="...">; its tag must be one of
-       TAGS in the feed script. A release note is an .rn-story (README "News") -->
+  <!-- the feed: newest post first, under the pinned post (.post.pinned). A post is <article class="post" id="..." data-tag="...">;
+       its tag must be one of TAGS in the feed script. A release note is an .rn-story (README "News") -->
   <section class="feed" id="feed" aria-label="News and release notes">
     <nav class="filters" aria-label="Show">
       <button type="button" class="ftag on" data-tag="all" aria-pressed="true">All</button>
       <button type="button" class="ftag" data-tag="release-notes" aria-pressed="false">Release notes</button>
       <button type="button" class="ftag" data-tag="news" aria-pressed="false">News</button>
     </nav>
+
+    <article class="post pinned" id="cohort-zero" data-tag="news">
+      <div class="meta"><button type="button" class="tag" data-tag="news">News</button><span class="pin">Pinned</span><span class="kicker">· November 24</span></div>
+      <h1>A note to Cohort Zero</h1>
+      <p>Thank you for being part of Cohort Zero.</p>
+      <p>RPS plus is meant to be extremely easy to learn, not very hard to beat, and very difficult to get a high score in. My hope is that the loop itself is fun and addictive enough to keep you coming back, with enough strategy and luck to keep it engaging.</p>
+      <p>What I want to learn from you: do the Events make the game feel more strategic and add to the world, or are they disruptive? And is the loop fun, clear and easy? All feedback welcome.</p>
+      <div class="deal"><p>25 cents a week for a screenshot that beats your old score, up to $2. Text it to me with your mailing address.</p></div>
+      <p>Release notes go up here every week. Once I figure out notifications or automated emails, you'll get weekly annoyances from those too.</p>
+    </article>
 
     <article class="post" id="alpha-week-3" data-tag="release-notes"><span id="this-week" class="anchor"></span>
       <div class="meta"><button type="button" class="tag" data-tag="release-notes">Release notes</button><span class="kicker">· November 25 to December 2</span></div>
@@ -159,16 +171,6 @@
         <li><b>Mars blinks softer.</b> His warning flash is easier on the eyes.</li>
         <li><b>Home Screen fix.</b> If you added RPS plus to your iPhone Home Screen, QB-250's head no longer hides under the clock.</li>
       </ul></div>
-    </article>
-
-    <article class="post" id="cohort-zero" data-tag="news">
-      <div class="meta"><button type="button" class="tag" data-tag="news">News</button><span class="kicker">· November 24</span></div>
-      <h1>A note to Cohort Zero</h1>
-      <p>Thank you for being part of Cohort Zero.</p>
-      <p>RPS plus is meant to be extremely easy to learn, not very hard to beat, and very difficult to get a high score in. My hope is that the loop itself is fun and addictive enough to keep you coming back, with enough strategy and luck to keep it engaging.</p>
-      <p>What I want to learn from you: do the Events make the game feel more strategic and add to the world, or are they disruptive? And is the loop fun, clear and easy? All feedback welcome.</p>
-      <div class="deal"><p>25 cents a week for a screenshot that beats your old score, up to $2. Text it to me with your mailing address.</p></div>
-      <p>Release notes go up here every week. Once I figure out notifications or automated emails, you'll get weekly annoyances from those too.</p>
     </article>
 
     <article class="post" id="alpha-week-2" data-tag="release-notes">
